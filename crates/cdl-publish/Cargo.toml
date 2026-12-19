@@ -1,0 +1,32 @@
+[package]
+name = "cdl-publish"
+description = "Publishes a build folder as the new package of a Creative Downloads variant: scan, hash, plan, chunked upload."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+cdl-core.workspace = true
+bytes.workspace = true
+futures.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+reqwest-retry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+unicode-normalization.workspace = true
+uuid.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+tempfile.workspace = true
+url.workspace = true
+wiremock.workspace = true

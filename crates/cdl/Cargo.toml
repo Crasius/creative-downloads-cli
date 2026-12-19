@@ -1,0 +1,40 @@
+[package]
+name = "cdl"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+cdl-core.workspace = true
+cdl-api.workspace = true
+cdl-auth.workspace = true
+cdl-publish.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+comfy-table.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+serde_json.workspace = true
+futures.workspace = true
+indicatif.workspace = true
+time.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+url.workspace = true
+sha2.workspace = true
+
+[target.'cfg(target_env = "musl")'.dependencies]
+mimalloc.workspace = true
+
+[dev-dependencies]
+# The demo gateway (examples/demo_server) that the recordings in docs/demo use: wiremock is its
+# HTTP server, and hex writes the chunk hashes that it checks.
+hex.workspace = true
+tempfile.workspace = true
+wiremock.workspace = true

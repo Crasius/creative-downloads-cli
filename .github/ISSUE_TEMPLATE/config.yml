@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Crasius/creative-downloads-cli/security/advisories/new
+    about: Report a vulnerability privately, never in a public issue (SECURITY.md).
+  - name: A question about Creative Downloads itself
+    url: https://creative-downloads.com
+    about: Questions about your account, the Studio or the platform go to Creative Downloads support.

@@ -1,0 +1,27 @@
+# Thresholds and test exemptions for the lints in [workspace.lints] (.agents/rules/rust.md, Lints).
+# Clippy reads only the nearest clippy.toml, so every crate shares this file; there is no
+# crate-local one.
+
+# RS-READ-03: function length and nesting depth.
+too-many-lines-threshold = 80
+excessive-nesting-threshold = 6
+# RS-READ-07: parameter budget (the clippy default, written down).
+too-many-arguments-threshold = 7
+
+# RS-LINT-03: tests may unwrap, panic, print and index.
+allow-dbg-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests = true
+allow-print-in-tests = true
+allow-unwrap-in-tests = true
+
+# Nothing outside this workspace calls these crates, so the API-shape lints check pub items too.
+avoid-breaking-exported-api = false
+
+# RS-DONT-06: calls that block a tokio worker thread. Use tokio::time::sleep, tokio::fs and
+# tokio::process instead.
+disallowed-methods = [
+    { path = "std::thread::sleep", reason = "blocks a runtime worker; use tokio::time::sleep (RS-DONT-06)" },
+    { path = "std::process::Command::output", reason = "waits for the child; use tokio::process (RS-DONT-06)" },
+    { path = "std::process::Command::status", reason = "waits for the child; use tokio::process (RS-DONT-06)" },
+]

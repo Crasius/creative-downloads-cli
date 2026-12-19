@@ -1,0 +1,124 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.9.0"
+edition = "2024"
+rust-version = "1.95"
+# Functional Source License 1.1, Apache 2.0 Future License (FSL-1.1-ALv2); the terms are LICENSE.
+license-file = "LICENSE"
+homepage = "https://creative-downloads.com"
+
+# The lint contract (.agents/rules/rust.md, Lints). Every crate sets `lints.workspace = true`.
+# Levels stay at warn; `-D warnings` on the command line (CI, Stop hook) makes them errors.
+# Suppress only with #[expect(<lint>, reason = "...")] on the narrowest item (RS-LINT-04).
+[workspace.lints.rust]
+# RS-DONT-03: the tool needs no FFI of its own; the OS credential store comes from `keyring`.
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# RS-LINT-02: the default groups stay as they are; pedantic joins as a group.
+pedantic = { level = "warn", priority = -1 }
+# Nothing outside this workspace calls these crates (they are not published as libraries), so
+# #[must_use] on every pub fn and the rustdoc `# Errors` and `# Panics` sections are noise.
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+# RS-LINT-03: single lints from restriction (never the whole group).
+# RS-LINT-04, RS-AGENT-03: suppressions are #[expect] with a reason.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+# RS-AGENT-06: agent-loop leftovers. Terminal output goes only through the `cdl` output module
+# (crates/cdl/src/output), which carries the one #[expect] of the tool for the print lints.
+# Exception: a program in crates/cdl/examples prints through one function with its own #[expect].
+dbg_macro = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "warn"
+unimplemented = "warn"
+# RS-DONT-04: no panics on data from outside the process. expect stays allowed for named invariants.
+get_unwrap = "warn"
+panic = "warn"
+unwrap_in_result = "warn"
+unwrap_used = "warn"
+# RS-DONT-05: no silently dropped Result or #[must_use] value.
+let_underscore_must_use = "warn"
+# RS-AGENT-02: no leaks to end a borrow.
+mem_forget = "warn"
+# RS-READ-06: one inherent impl block per type.
+multiple_inherent_impl = "warn"
+# RS-DONT-01: from nursery, the one clone lint the rules need.
+redundant_clone = "warn"
+
+[workspace.dependencies]
+cdl-api = { path = "crates/cdl-api" }
+cdl-auth = { path = "crates/cdl-auth" }
+cdl-core = { path = "crates/cdl-core" }
+cdl-publish = { path = "crates/cdl-publish" }
+
+base64 = "0.23"
+bytes = "1"
+clap = { version = "4.6", features = ["derive", "env", "wrap_help"] }
+clap_complete = "4.6"
+comfy-table = "8"
+directories = "6"
+futures = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+hex = "0.4"
+http = "1"
+indicatif = "0.18"
+json-patch = { version = "4", default-features = false }
+# The OS credential store: Windows Credential Manager, the macOS Keychain, the Secret Service on
+# Linux (zbus, so no libdbus to build against).
+keyring = "4"
+# The allocator of the static Linux build: musl's own malloc serializes the worker threads.
+mimalloc = "0.1"
+# OAuth 2.0 flows (device grant, authorization code with PKCE, refresh). Without its own reqwest:
+# oauth2 5 pins reqwest 0.12, so cdl-auth adapts the workspace client (crates/cdl-auth/src/transport.rs).
+oauth2 = { version = "5", default-features = false }
+open = "5"
+pulldown-cmark = { version = "0.13", default-features = false }
+# rustls with the platform certificate verifier on every system: no OpenSSL to build against, and
+# the system trust store (company TLS proxies) applies.
+reqwest = { version = "0.13", default-features = false, features = ["http2", "json", "stream", "rustls", "query", "form", "multipart"] }
+reqwest-middleware = { version = "0.5", features = ["json", "query", "form", "multipart"] }
+reqwest-retry = "0.9"
+serde = { version = "1", features = ["derive"] }
+# The YAML front matter of `cdl post apply`: deserialize only, and no panics on bad input.
+serde-saphyr = { version = "3", default-features = false, features = ["deserialize"] }
+serde_json = "1"
+sha2 = "0.11"
+# Temporary folders for the file-system tests of the publish scanner.
+tempfile = "3"
+thiserror = "2"
+time = { version = "0.3", features = ["serde", "parsing", "formatting"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "net", "signal", "sync", "time"] }
+toml = "1"
+# NFC folding of declared paths: the server folds paths with NFC and lowercase before its
+# case-insensitive duplicate check.
+unicode-normalization = { version = "0.1", default-features = false }
+async-trait = "0.1"
+url = { version = "2", features = ["serde"] }
+uuid = { version = "1", features = ["serde"] }
+walkdir = "2"
+# The Mozilla roots, for Linux images without a CA store (crates/cdl-core/src/http.rs).
+webpki-root-certs = "1"
+wiremock = "0.6"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+panic = "abort"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# The release build with line tables and symbols, for a profiler:
+# `cargo build --profile profiling -p cdl`.
+[profile.profiling]
+inherits = "release"
+debug = "line-tables-only"
+strip = false

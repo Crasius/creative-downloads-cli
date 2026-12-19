@@ -1,0 +1,50 @@
+# cargo-deny: licenses, security advisories, banned crates and sources (`cargo deny check`).
+
+[graph]
+all-features = false
+
+[advisories]
+# RustSec advisories fail the check; an ignored advisory needs an id and a reason here.
+ignore = [
+    # zbus 6 merged these three crates into itself; they are not vulnerable. They arrive through
+    # keyring 4 -> zbus-secret-service-keyring-store 1.0.1 -> secret-service 5 -> zbus 5, the Linux
+    # credential store, and no release of that chain uses zbus 6 yet. Remove these ids with that upgrade.
+    { id = "RUSTSEC-2026-0370", reason = "zvariant was merged into zbus 6; the keyring chain still pins zbus 5" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names was merged into zbus 6; the keyring chain still pins zbus 5" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive was merged into zbus 6; the keyring chain still pins zbus 5" },
+    # chrono is unmaintained, with no fixed release. It arrives through oauth2 5.0.0, the sign-in of
+    # cdl-auth, which is the newest oauth2 release. Remove this id when oauth2 drops chrono.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained, not vulnerable; oauth2 5.0.0 (the newest release) needs chrono" },
+]
+
+[licenses]
+# Licenses of the dependencies that the released binary may carry. The workspace's own crates are
+# never published and are under LICENSE (FSL-1.1-ALv2), so the check skips them.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CDLA-Permissive-2.0",
+    "MPL-2.0",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# The workspace crates are path dependencies without a version; they are never published.
+allow-wildcard-paths = true
+# Every TLS goes through rustls; OpenSSL needs system headers (rule rust, Dependencies).
+deny = [{ crate = "openssl-sys", reason = "rustls only: no system OpenSSL" }]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

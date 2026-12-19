@@ -1,0 +1,30 @@
+[package]
+name = "cdl-auth"
+description = "Sign-in of the Creative Downloads CLI: OAuth 2.0 flows, the OS credential store and the access token source."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+cdl-core.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+http.workspace = true
+keyring.workspace = true
+oauth2.workspace = true
+open.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+wiremock.workspace = true

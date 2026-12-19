@@ -1,0 +1,27 @@
+/target
+**/*.rs.bk
+/dist
+
+# Machine-local cargo settings (for example an sccache wrapper)
+/.cargo/config.toml
+
+# Scratch (logs, briefs, commit messages); never committed
+/tmp/
+
+# Claude Code: harness worktrees and personal settings
+/.claude/worktrees/
+/.claude/settings.local.json
+
+# Secrets (never committed)
+.env
+.env.*
+!.env.example
+*.key
+*.pfx
+*.p12
+.secrets/
+*-key.txt
+credentials*.json
+token.json
+*-token.json
+*_token.json

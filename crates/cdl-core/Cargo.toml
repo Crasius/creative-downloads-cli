@@ -1,0 +1,32 @@
+[package]
+name = "cdl-core"
+description = "Shared types of the Creative Downloads CLI: errors and exit codes, profiles, the gateway HTTP client, the depot role."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+directories.workspace = true
+json-patch.workspace = true
+reqwest.workspace = true
+reqwest-middleware.workspace = true
+reqwest-retry.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+url.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webpki-root-certs.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+wiremock.workspace = true

@@ -1,0 +1,27 @@
+# gitleaks: the default rules, a rule for the personal access tokens of cdl, and allowlists for the
+# made-up tokens of the tests and the demo.
+#
+# docs/demo/settings.tape holds a JWT that no service issued: its signature is the text
+# "demo-signature". The tests and the demo gateway use personal access tokens that start with
+# cdl_pat_FAKE or cdl_pat_DEMO. Each allowlist matches only those values, so the rules still check
+# every file, the demo files included.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "cdl-personal-access-token"
+description = "A cdl personal access token"
+regex = '''cdl_pat_[A-Za-z0-9_-]{16,}'''
+keywords = ["cdl_pat_"]
+
+[[rules.allowlists]]
+description = "The made-up personal access tokens of the tests and the demo"
+regexTarget = "secret"
+regexes = ['''^cdl_pat_(FAKE|DEMO)''']
+
+[[allowlists]]
+description = "The made-up access token of the terminal recordings"
+targetRules = ["jwt"]
+regexTarget = "secret"
+regexes = ['''\.ZGVtby1zaWduYXR1cmU$''']

@@ -1,0 +1,75 @@
+# Installs cdl into a GitLab CI job on the GitLab instance that hosts this repository, from the
+# project's package registry. docs/install.md (The GitLab template) shows how to include it.
+# cdl goes into $CI_PROJECT_DIR/.cdl/bin, because the image can run as a user that cannot write
+# /usr/local/bin.
+
+.cdl:
+  variables:
+    # ci/linux-release.sh checks that this value matches the version of Cargo.toml.
+    CDL_VERSION: "0.9.0"
+    CDL_PACKAGE_URL: $CI_API_V4_URL/projects/34/packages/generic/cdl
+    # Optional: the SHA-256 of the archive for the runner architecture, from SHA256SUMS of this
+    # package (the GitHub archives have other hashes). When it is set, the job trusts it instead of
+    # the SHA256SUMS of the registry.
+    CDL_SHA256: ""
+  before_script:
+    - |
+      (
+        set -eu
+        case "$(uname -m)" in
+          x86_64 | amd64) target=x86_64-unknown-linux-musl ;;
+          aarch64 | arm64) target=aarch64-unknown-linux-musl ;;
+          *) echo "cdl has no build for $(uname -m)." >&2; exit 1 ;;
+        esac
+        command -v curl > /dev/null || { echo "Installing cdl needs curl in the image." >&2; exit 1; }
+        # The job token goes only to GitLab. When GitLab sends the file from object storage, the
+        # second request follows the redirect without the token.
+        fetch() {
+          location="$(curl --fail --silent --show-error --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+            --output "$2" --write-out '%{redirect_url}' "$1")"
+          if [ -n "$location" ]; then
+            curl --fail --silent --show-error --location --proto '=https' --output "$2" "$location"
+          fi
+        }
+        archive="cdl-$target.tar.gz"
+        download="$(mktemp -d)"
+        cd "$download"
+        fetch "$CDL_PACKAGE_URL/$CDL_VERSION/$archive" "$archive"
+        if [ -n "$CDL_SHA256" ]; then
+          echo "$CDL_SHA256  $archive" > expected
+        else
+          fetch "$CDL_PACKAGE_URL/$CDL_VERSION/SHA256SUMS" SHA256SUMS
+          grep " $archive\$" SHA256SUMS > expected
+        fi
+        sha256sum -c expected
+        mkdir -p "$CI_PROJECT_DIR/.cdl/bin"
+        tar -xzf "$archive" -C "$CI_PROJECT_DIR/.cdl/bin" cdl
+        cd / && rm -rf "$download"
+      )
+    - export PATH="$CI_PROJECT_DIR/.cdl/bin:$PATH"
+    - cdl --version
+
+# An example job that uses .cdl. Copy it into your .gitlab-ci.yml and remove the "# " marks.
+# It publishes one download for each platform and one shared layer. The server puts the layer
+# files into each download; a file of the download wins over a layer file with the same path.
+# A shared layer without targets goes into every download. "Runtime:windows,linux" goes only into
+# the Windows and Linux downloads.
+#
+# publish:
+#   extends: .cdl
+#   rules:
+#     - if: $CI_COMMIT_TAG
+#   script:
+#     - >
+#       cdl -o json publish "$CDL_CREATION" --variant "$CDL_VARIANT" --cancel-running
+#       --depot "Game:windows:x64=build/windows"
+#       --depot "Game:linux:x64=build/linux"
+#       --depot "Game:mac=build/mac"
+#       --shared "Assets=build/assets"
+#       --shared "Runtime:windows,linux=build/runtime"
+#       > publish.json
+#     # Optional: the release post. posts/release.md has front matter with a key, so a job that
+#     # runs again changes the same post (docs/posts.md, Posts from a pipeline).
+#     - cdl -o json post apply posts/release.md --publish-result publish.json > post.json
+#   artifacts:
+#     paths: [publish.json, post.json]

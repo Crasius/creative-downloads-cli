@@ -1,0 +1,165 @@
+# What scripts/notices.sh lists in THIRD-PARTY-NOTICES.txt with cargo-about: the licenses of every
+# crate the released cdl binary links, on every release target. The release archives carry the file.
+# A crate under a license missing here stops the run: read the license before adding it, and keep
+# the list in step with [licenses] allow in deny.toml.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CDLA-Permissive-2.0",
+    "MPL-2.0",
+]
+# The release targets (ci/linux-release.sh, .github/workflows/ci.yml): one file covers all of them.
+targets = [
+    "x86_64-unknown-linux-musl",
+    "aarch64-unknown-linux-musl",
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+]
+# Only what the binary links. Build tools and test crates do not ship.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# The workspace's own crates are publish = false and under LICENSE.
+[private]
+ignore = true
+
+# Clarifications: crates whose license files cargo-about cannot match to a license on its own. Without
+# one, cargo-about prints the license's template text with "<year> <owner>" instead of the crate's
+# copyright lines. Each entry names the crate's own file (start/end cut one license out of a file that
+# holds several); the checksum is the SHA-256 of that text. After a version bump the checksum no longer
+# matches, cargo-about falls back to the template, and scripts/notices.sh stops on the placeholder:
+# read the new file, then update the entry.
+
+# aws-lc-sys: LICENSE holds the copyright notices of AWS-LC, BoringSSL, OpenSSL, SSLeay and the
+# bundled third-party code, followed by the full texts. The whole file goes in once; the ISC and
+# BSD-3-Clause texts are cut from it, and the MIT text with its notice comes from fiat-crypto's file.
+[aws-lc-sys.clarify]
+license = "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)"
+[[aws-lc-sys.clarify.files]]
+path = "LICENSE"
+license = "Apache-2.0"
+checksum = "728536b4160e051f86d7c9c388f704866b3d512cd7df97ac3516c65279523c4e"
+[[aws-lc-sys.clarify.files]]
+path = "LICENSE"
+license = "ISC"
+checksum = "44dec10b6577f5726bd40eebd9aec6ce18e09c58df7d233dc493f32a98f73f3a"
+start = "ISC License\n"
+end = "PERFORMANCE OF THIS SOFTWARE."
+[[aws-lc-sys.clarify.files]]
+path = "LICENSE"
+license = "BSD-3-Clause"
+checksum = "636ab24d0ebae802ea87599d6ea0aa9466fff495c5be10be483860abba2f98c7"
+start = "BSD 3-Clause License\n"
+end = "SUCH DAMAGE."
+[[aws-lc-sys.clarify.files]]
+path = "aws-lc/third_party/fiat/LICENSE"
+license = "MIT"
+checksum = "43e358d7b6eb109d0f51f7b3a090fd82607965767c25fadee39e922475de2061"
+
+# aws-lc-rs: LICENSE holds the Apache-2.0 text and the ISC text with Amazon's copyright line.
+[aws-lc-rs.clarify]
+license = "ISC AND (Apache-2.0 OR ISC)"
+[[aws-lc-rs.clarify.files]]
+path = "LICENSE"
+license = "Apache-2.0"
+checksum = "b50b376e7d24a0598488b730c3034ffcd0b58dd36c0913a24b9903a3cfd04bf7"
+[[aws-lc-rs.clarify.files]]
+path = "LICENSE"
+license = "ISC"
+checksum = "e8a32ff587b5f483695b06272ad3b1e2274cf020f7fa9c2fe3dbf5aa3be039fd"
+start = "ISC license\n"
+end = "PERFORMANCE OF THIS SOFTWARE."
+
+# chrono: LICENSE.txt puts both texts in one file. The MIT part is taken with the copyright line above it.
+[chrono.clarify]
+license = "MIT OR Apache-2.0"
+[[chrono.clarify.files]]
+path = "LICENSE.txt"
+license = "MIT"
+checksum = "8f62e89f5d579c48175357a870e1e8096ad2c3ef95b0655d9344d1e112a4d207"
+start = "Rust-chrono is dual-licensed"
+end = "THE SOFTWARE."
+
+# granit-parser: LICENSE is a notice that requires the notices of all three authors; their MIT texts
+# live in .licenses/.
+[granit-parser.clarify]
+license = "MIT OR Apache-2.0"
+[[granit-parser.clarify.files]]
+path = "LICENSE"
+license = "MIT"
+checksum = "1af262e6647807eecaec988ecf2b783fb8fdbdecba396d582c1aab90615f6845"
+[[granit-parser.clarify.files]]
+path = ".licenses/ChenYuheng-MIT"
+license = "MIT"
+checksum = "70480dc70c2fe1d9bbb64dab9a0abce266332905ffef9cabeae26dd027716ecb"
+[[granit-parser.clarify.files]]
+path = ".licenses/Ethiraric-MIT"
+license = "MIT"
+checksum = "90f4ea53f408858ba4886f57b8e3ceac876eefbb59c20f0844f0abbfa59e2749"
+
+# encoding_rs: COPYRIGHT names Mozilla and the WHATWG data; LICENSE-WHATWG is the BSD-3-Clause text.
+[encoding_rs.clarify]
+license = "(Apache-2.0 OR MIT) AND BSD-3-Clause"
+[[encoding_rs.clarify.files]]
+path = "COPYRIGHT"
+license = "MIT"
+checksum = "11789f45bb180841cd362a5eee6789c68ddb573a11105e30768c308a6add0190"
+[[encoding_rs.clarify.files]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "3fa4ca83dcc9237839b1bdeb2e6d16bdfb5ec0c5ce42b24694d8bbf0dcbef72c"
+[[encoding_rs.clarify.files]]
+path = "LICENSE-WHATWG"
+license = "BSD-3-Clause"
+checksum = "838118388fe5c2e7f1dbbaeed13e1c7f3ebf88be91319c7c1d77c18e987d1a50"
+
+# windows-rs: cargo-about does not match the crates' license-mit, which names Microsoft, on its own.
+[windows-core.clarify]
+license = "MIT OR Apache-2.0"
+[[windows-core.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+[windows-implement.clarify]
+license = "MIT OR Apache-2.0"
+[[windows-implement.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+[windows-interface.clarify]
+license = "MIT OR Apache-2.0"
+[[windows-interface.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+[windows-link.clarify]
+license = "MIT OR Apache-2.0"
+[[windows-link.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+[windows-result.clarify]
+license = "MIT OR Apache-2.0"
+[[windows-result.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+[windows-strings.clarify]
+license = "MIT OR Apache-2.0"
+[[windows-strings.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+[windows-sys.clarify]
+license = "MIT OR Apache-2.0"
+[[windows-sys.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"

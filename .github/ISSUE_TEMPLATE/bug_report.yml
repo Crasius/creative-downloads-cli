@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in cdl does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A security problem? Do not file it here: report it privately as SECURITY.md in the repository says.
+        Never paste a token (`CDL_TOKEN`, `CDL_REFRESH_TOKEN`, the output of `cdl auth token` or `cdl token create`) into an issue.
+  - type: input
+    id: version
+    attributes:
+      label: cdl version
+      description: The output of `cdl --version`. If you built it yourself, the commit you built.
+      placeholder: cdl 0.9.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and where it runs
+      placeholder: Ubuntu 24.04 in a GitLab CI job, Windows 11, macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran
+      description: The full command line. Replace creation names or IDs you want to keep private.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened instead
+      description: The output on stderr and the exit code (`echo $?`) help most.
+    validations:
+      required: true

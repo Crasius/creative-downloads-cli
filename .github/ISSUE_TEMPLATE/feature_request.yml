@@ -1,0 +1,19 @@
+name: Feature request
+description: An idea for cdl.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        cdl does what the Creative Downloads Studio does. A feature the platform itself lacks belongs to Creative Downloads support, not here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The task, at a terminal or in a pipeline, that cdl makes hard today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How cdl could help
