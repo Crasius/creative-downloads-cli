@@ -150,11 +150,11 @@ stops the command with exit code 5. The message names `cdl variant list`.
 | Level | Who can download |
 |---|---|
 | `private` | Only you. |
-| `signed-in` | Anyone with the link who is signed in. |
-| `public` | Anyone with the link, also without a sign-in. |
+| `link-only` | Anyone with the link, also without a sign-in. Creative Downloads lists the download nowhere. |
+| `public` | Everyone, also without a sign-in. Your creator page can list the creation. |
 | `members` | Members who hold a tier that the variant names. |
 
-The JSON output writes the levels as the server does: `private`, `signedIn`, `public` and
+The JSON output writes the levels as the server does: `private`, `linkOnly`, `public` and
 `members`.
 
 The server refuses `members` for a variant without a tier (exit code 7). It also refuses to clear

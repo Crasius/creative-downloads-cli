@@ -7,6 +7,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **Breaking:** the access level `link-only` replaces `signed-in` in `cdl access set`, and the JSON
+  output writes `linkOnly`. Anyone with the link can download without a sign-in, and Creative
+  Downloads lists the download nowhere. This needs the Creative Downloads server with the level
+  `linkOnly` (`docs/creations.md`).
+
 ## [0.9.0] - 2026-12-19
 
 `cdl` is now source available. Its code is public on GitHub, where releases for Linux, Windows and

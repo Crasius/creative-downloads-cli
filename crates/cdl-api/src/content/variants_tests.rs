@@ -6,7 +6,7 @@ use wiremock::{Mock, MockServer, ResponseTemplate};
 fn variant_json(id: Uuid) -> String {
     format!(
         r#"{{"id":"{id}","creationId":"{id}","displayName":"Beta","description":"Early builds",
-            "isDefault":false,"isPasswordProtected":true,"downloadAccess":"signedIn",
+            "isDefault":false,"isPasswordProtected":true,"downloadAccess":"linkOnly",
             "activatedAt":"2026-10-02T08:00:00+00:00","requiredAccessTiers":[],
             "snapshotStatus":null,"createdAt":"2026-10-01T12:30:00Z","modifiedAt":null,
             "createdByUserId":"u"}}"#
@@ -52,7 +52,7 @@ async fn reads_the_level_of_each_variant_from_the_details_of_a_creation() {
         },
         {
             "variantId": Uuid::from_u128(3), "variantName": "Beta",
-            "isPasswordProtected": true, "isDefault": false, "downloadAccess": "signedIn",
+            "isPasswordProtected": true, "isDefault": false, "downloadAccess": "linkOnly",
             "package": null, "downloadCount": 0, "depots": [], "snapshotStatus": null
         }
     ]);
@@ -63,7 +63,7 @@ async fn reads_the_level_of_each_variant_from_the_details_of_a_creation() {
         .await;
     let details = details_of_creation(&client(&server.uri()), creation).await.unwrap();
     let levels: Vec<DownloadAccess> = details.iter().map(|row| row.download_access).collect();
-    assert_eq!(levels, [DownloadAccess::Public, DownloadAccess::SignedIn]);
+    assert_eq!(levels, [DownloadAccess::Public, DownloadAccess::LinkOnly]);
     assert_eq!(details[0].package.map(|package| package.version), Some(3));
 }
 
@@ -100,7 +100,7 @@ async fn creates_a_variant_without_an_absent_password() {
     let created = create(&client(&server.uri()), creation, &new).await.unwrap();
     assert_eq!(created.display_name, "Beta");
     assert!(created.is_password_protected);
-    assert_eq!(created.download_access, DownloadAccess::SignedIn);
+    assert_eq!(created.download_access, DownloadAccess::LinkOnly);
     assert!(created.activated_at.is_some());
 }
 
@@ -110,14 +110,14 @@ async fn sets_the_access_level_as_a_camel_case_token_and_reads_the_visitor_answe
     let variant = Uuid::from_u128(1);
     Mock::given(method("PUT"))
         .and(path(format!("/content/v1/variants/{variant}/access")))
-        .and(body_json(serde_json::json!({ "downloadAccess": "signedIn" })))
+        .and(body_json(serde_json::json!({ "downloadAccess": "linkOnly" })))
         .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
             "isViewableByVisitors": false, "imageViewGrant": "grant"
         })))
         .mount(&server)
         .await;
     let visibility =
-        set_access(&client(&server.uri()), variant, DownloadAccess::SignedIn).await.unwrap();
+        set_access(&client(&server.uri()), variant, DownloadAccess::LinkOnly).await.unwrap();
     assert!(!visibility.is_viewable_by_visitors);
 }
 

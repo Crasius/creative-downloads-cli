@@ -59,9 +59,9 @@ pub enum Command {
 pub enum AccessLevel {
     /// Only you.
     Private,
-    /// Anyone signed in who has the link.
-    SignedIn,
-    /// Anyone who has the link, without signing in.
+    /// Anyone who has the link, without signing in. Listed nowhere.
+    LinkOnly,
+    /// Everyone, without signing in.
     Public,
     /// Members who hold a tier that the variant requires.
     Members,
@@ -71,7 +71,7 @@ impl From<AccessLevel> for DownloadAccess {
     fn from(level: AccessLevel) -> Self {
         match level {
             AccessLevel::Private => Self::Private,
-            AccessLevel::SignedIn => Self::SignedIn,
+            AccessLevel::LinkOnly => Self::LinkOnly,
             AccessLevel::Public => Self::Public,
             AccessLevel::Members => Self::Members,
         }
