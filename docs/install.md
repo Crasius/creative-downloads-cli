@@ -34,7 +34,7 @@ Pin the version and check the archive against `SHA256SUMS` of the same release. 
 `curl`, `tar` and `sha256sum`:
 
 ```sh
-version=0.9.0
+version=0.10.0
 target=x86_64-unknown-linux-musl
 base="https://github.com/Crasius/creative-downloads-cli/releases/download/v$version"
 curl -fsSLO "$base/SHA256SUMS"
@@ -52,7 +52,7 @@ Copy the binary into the image at build time and pin its SHA-256: the hash field
 line of `SHA256SUMS`.
 
 ```dockerfile
-ARG CDL_VERSION=0.9.0
+ARG CDL_VERSION=0.10.0
 ARG CDL_SHA256=<the hash field of the x86_64 line of SHA256SUMS>
 RUN curl -fsSL -o /tmp/cdl.tar.gz \
       "https://github.com/Crasius/creative-downloads-cli/releases/download/v${CDL_VERSION}/cdl-x86_64-unknown-linux-musl.tar.gz" \
@@ -73,7 +73,7 @@ token allowlist.
 ```yaml
 include:
   - project: <the path of this project>
-    ref: v0.9.0
+    ref: v0.10.0
     file: templates/cdl.gitlab-ci.yml
 
 publish:

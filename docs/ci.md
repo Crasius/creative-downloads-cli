@@ -81,7 +81,7 @@ publish:
   rules:
     - if: $CI_COMMIT_TAG
   variables:
-    CDL_VERSION: "0.9.0"
+    CDL_VERSION: "0.10.0"
   before_script:
     - apk add --no-cache curl
     - base="https://github.com/Crasius/creative-downloads-cli/releases/download/v$CDL_VERSION"
@@ -126,7 +126,7 @@ jobs:
         run: ./build.sh            # your build; it writes ./dist
       - name: Install cdl
         run: |
-          base="https://github.com/Crasius/creative-downloads-cli/releases/download/v0.9.0"
+          base="https://github.com/Crasius/creative-downloads-cli/releases/download/v0.10.0"
           curl -fsSLO "$base/SHA256SUMS"
           curl -fsSLO "$base/cdl-x86_64-unknown-linux-musl.tar.gz"
           grep " cdl-x86_64-unknown-linux-musl.tar.gz\$" SHA256SUMS | sha256sum -c -

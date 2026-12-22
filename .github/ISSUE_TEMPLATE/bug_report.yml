@@ -12,7 +12,7 @@ body:
     attributes:
       label: cdl version
       description: The output of `cdl --version`. If you built it yourself, the commit you built.
-      placeholder: cdl 0.9.0
+      placeholder: cdl 0.10.0
     validations:
       required: true
   - type: input
