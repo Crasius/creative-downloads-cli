@@ -191,8 +191,8 @@ Each variant has its own access level. `cdl variant list <creation-id>` shows th
 | You want | Command |
 |---|---|
 | Only you | `cdl access set <variant-id> private` |
-| Everyone with a link, after sign-in | `cdl access set <variant-id> signed-in` |
-| Everyone with a link | `cdl access set <variant-id> public` |
+| Everyone with the link, listed nowhere | `cdl access set <variant-id> link-only` |
+| Everyone, listed with your creations | `cdl access set <variant-id> public` |
 | Only paying members | `cdl access set <variant-id> members` |
 | A password on one variant | `cdl access password set <variant-id> --password-stdin` |
 

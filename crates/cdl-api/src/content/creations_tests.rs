@@ -218,12 +218,12 @@ async fn creates_a_page_of_a_kind_with_the_level_of_its_default_variant() {
     let server = MockServer::start().await;
     let id = Uuid::from_u128(1);
     let mut creation = creation_json(id);
-    creation["defaultVariantAccess"] = serde_json::json!("signedIn");
+    creation["defaultVariantAccess"] = serde_json::json!("linkOnly");
     Mock::given(method("POST"))
         .and(path("/content/v1/creations"))
         .and(body_json(serde_json::json!({
             "publicDisplayName": "Forest Pack", "kind": "print3D", "form": "page",
-            "defaultVariantAccess": "signedIn"
+            "defaultVariantAccess": "linkOnly"
         })))
         .respond_with(ResponseTemplate::new(201).set_body_json(serde_json::json!({
             "creation": creation, "defaultVariantId": Uuid::from_u128(2)
@@ -232,12 +232,12 @@ async fn creates_a_page_of_a_kind_with_the_level_of_its_default_variant() {
         .await;
     let page = NewCreation::Page(Some(CreationKind::Print3D));
     let created =
-        create(&client(&server.uri()), "Forest Pack", page, Some(DownloadAccess::SignedIn))
+        create(&client(&server.uri()), "Forest Pack", page, Some(DownloadAccess::LinkOnly))
             .await
             .unwrap();
     assert_eq!(created.creation.id, id);
     assert_eq!(created.default_variant_id, Uuid::from_u128(2));
-    assert_eq!(created.creation.default_variant_access, DownloadAccess::SignedIn);
+    assert_eq!(created.creation.default_variant_access, DownloadAccess::LinkOnly);
 }
 
 #[tokio::test]

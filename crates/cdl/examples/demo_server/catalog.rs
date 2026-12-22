@@ -117,7 +117,7 @@ const CREATIONS: [CreationRow; 5] = [
         file_extension: None,
         kind: CreationKind::SamplePack,
         cover_tone: CoverTone::Plum,
-        access: DownloadAccess::SignedIn,
+        access: DownloadAccess::LinkOnly,
         access_varies: false,
         default_variant: Uuid::from_u128(0x93d1_5c7a_e248_4b6f_8a03_f7c2_d19e_6b85),
         variant_count: 1,
@@ -167,7 +167,7 @@ pub const VARIANTS: [VariantRow; 2] = [
         id: BETA,
         name: "beta",
         is_default: false,
-        access: DownloadAccess::SignedIn,
+        access: DownloadAccess::LinkOnly,
         downloads: 1_362,
     },
 ];

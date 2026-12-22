@@ -22,15 +22,15 @@ use serde::{Deserialize, Serialize};
 pub const MEMBERS_NEED_TIER: &str = "members-need-tier";
 
 /// The access level of a variant, as the camelCase token that the Content service writes
-/// (`"signedIn"`). The service reads any case.
+/// (`"linkOnly"`). The service reads any case.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum DownloadAccess {
     /// Only the owner.
     Private,
-    /// Any signed-in user with the link.
-    SignedIn,
-    /// Anyone with the link, without signing in.
+    /// Anyone with the link, without signing in. The product lists the download nowhere.
+    LinkOnly,
+    /// Everyone, without signing in.
     Public,
     /// Members who hold a required tier of the variant.
     Members,
@@ -49,7 +49,7 @@ impl fmt::Display for DownloadAccess {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str(match self {
             Self::Private => "private",
-            Self::SignedIn => "signed-in",
+            Self::LinkOnly => "link-only",
             Self::Public => "public",
             Self::Members => "members",
             Self::Unknown => "unknown",
@@ -195,19 +195,19 @@ mod tests {
     #[test]
     fn reads_and_writes_the_camel_case_level_tokens_and_keeps_unknown_ones() {
         let levels: Vec<DownloadAccess> =
-            serde_json::from_str(r#"["private","signedIn","public","members","invited"]"#).unwrap();
+            serde_json::from_str(r#"["private","linkOnly","public","members","invited"]"#).unwrap();
         assert_eq!(
             levels,
             [
                 DownloadAccess::Private,
-                DownloadAccess::SignedIn,
+                DownloadAccess::LinkOnly,
                 DownloadAccess::Public,
                 DownloadAccess::Members,
                 DownloadAccess::Unknown
             ]
         );
         let written = serde_json::to_string(&levels[..4]).unwrap();
-        assert_eq!(written, r#"["private","signedIn","public","members"]"#);
+        assert_eq!(written, r#"["private","linkOnly","public","members"]"#);
     }
 
     #[test]
