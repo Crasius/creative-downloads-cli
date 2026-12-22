@@ -7,6 +7,8 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-22
+
 ### Changed
 - **Breaking:** the access level `link-only` replaces `signed-in` in `cdl access set`, and the JSON
   output writes `linkOnly`. Anyone with the link can download without a sign-in, and Creative

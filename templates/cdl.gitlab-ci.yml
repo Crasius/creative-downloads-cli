@@ -6,7 +6,7 @@
 .cdl:
   variables:
     # ci/linux-release.sh checks that this value matches the version of Cargo.toml.
-    CDL_VERSION: "0.9.0"
+    CDL_VERSION: "0.10.0"
     CDL_PACKAGE_URL: $CI_API_V4_URL/projects/34/packages/generic/cdl
     # Optional: the SHA-256 of the archive for the runner architecture, from SHA256SUMS of this
     # package (the GitHub archives have other hashes). When it is set, the job trusts it instead of
