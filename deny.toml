@@ -12,6 +12,10 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant was merged into zbus 6; the keyring chain still pins zbus 5" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names was merged into zbus 6; the keyring chain still pins zbus 5" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive was merged into zbus 6; the keyring chain still pins zbus 5" },
+    # Fixed in zbus 6.9.0 only, which the same chain does not take yet. Another program on the same Linux
+    # session can cut the connection to the credential store; reading or saving the sign-in then fails and
+    # nothing is disclosed. Remove this id with the upgrade to keyring 5, whose stores use zbus 6.
+    { id = "RUSTSEC-2026-0724", reason = "local denial of service in the Linux credential store; no stable keyring release takes the fixed zbus 6.9" },
     # chrono is unmaintained, with no fixed release. It arrives through oauth2 5.0.0, the sign-in of
     # cdl-auth, which is the newest oauth2 release. Remove this id when oauth2 drops chrono.
     { id = "RUSTSEC-2026-0543", reason = "unmaintained, not vulnerable; oauth2 5.0.0 (the newest release) needs chrono" },
