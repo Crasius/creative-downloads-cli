@@ -48,7 +48,9 @@ checks you ran.
 
 Open the pull request on GitHub against `main` and keep the license statement of the template with
 your name. GitHub runs format, Clippy and the tests on Linux, Windows and macOS, and `cargo deny`,
-the notices check and a secret scan on Linux. The GitLab project is the source of truth: the maintainer reads the change, brings it into a GitLab merge request with a merge commit
-that keeps your commits as they are, and GitLab's mirror carries `main` back to GitHub, which then
+the notices check and a secret scan on Linux. The GitLab project is the source of truth: the maintainer reads the change, approves it and sets the label
+`merge-approved`. That brings it into a GitLab merge request with a merge commit that keeps your
+commits as they are and merges it once the checks there pass. A commit you push after the approval
+needs a new one. GitLab's mirror carries `main` back to GitHub, which then
 shows the pull request as merged. Nobody merges on GitHub, and nobody squashes or rebases your
 commits. Every commit message and author line becomes public, so write them as such.
