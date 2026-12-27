@@ -73,6 +73,15 @@ with a merge commit:
    head lands only after its new commits went through steps 2 and 3 (below).
 6. When `main` reaches the mirror, GitHub marks the pull request merged.
 
+**Landing from GitHub.** The maintainer can start the landing on the pull request itself: their
+approval of its current head plus the label `merge-approved`, in any order. The head is then merged
+into the newest `main` as `github-pr-<number>` and its GitLab merge request merges on a green
+pipeline; what stops it (a commit after the approval, no CLA name, a conflict, red checks) is
+reported to the maintainer. Agents set neither the approval nor the label. Steps 2 and 3 above come
+before the approval, since the approval lets the pull request's code run in the pipeline. Our own
+commits go into the contributor's branch before the approval when the pull request allows edits by
+maintainers; otherwise the pull request lands by the steps above.
+
 No squash and no rebase, on either side. Why: GitHub marks a pull request merged only when its head
 commit reaches the base branch; a squash or a rebase writes new commits, so the pull request shows as
 closed without a merge. A contributor who rewrote the branch (`git merge-base --is-ancestor <old head>
