@@ -13,8 +13,6 @@ Run commands so that waits end, payloads arrive whole and every result stays pro
 
 ## Payloads
 - Pass large payloads as files, not as inline arguments. Write a JSON body to a file and send it with `curl --data-binary @<file>`.
-- Measure the size after expansion. A short command that expands a variable can still exceed the command-line limit.
-- Keep inline shell writes below about 26,000 characters. Write longer scripts and texts to a file first, then run the file.
 - Put multi-line scripts in a file, not in a heredoc or an inline `-e` string. Why: quotes and backticks break inline scripts.
 - Create output directories before the command that writes into them.
 
