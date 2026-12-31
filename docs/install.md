@@ -2,17 +2,9 @@
 
 ## Download
 
-Each release on GitHub has these archives. Their names do not contain the version, so
-`https://github.com/Crasius/creative-downloads-cli/releases/latest/download/<archive>` always gives
-the newest version, and `.../releases/download/vX.Y.Z/<archive>` gives one version.
-
-| System | Archive |
-|---|---|
-| Linux x64 | `cdl-x86_64-unknown-linux-musl.tar.gz` |
-| Linux arm64 | `cdl-aarch64-unknown-linux-musl.tar.gz` |
-| Windows x64 | `cdl-x86_64-pc-windows-msvc.zip` |
-| macOS (Apple silicon) | `cdl-aarch64-apple-darwin.tar.gz` |
-| macOS (Intel) | `cdl-x86_64-apple-darwin.tar.gz` |
+The [README](../README.md#install) lists the archive for each system. The archive names do not
+contain the version, so `https://github.com/Crasius/creative-downloads-cli/releases/latest/download/<archive>`
+always gives the newest version, and `.../releases/download/vX.Y.Z/<archive>` gives one version.
 
 `SHA256SUMS` in the same release holds the SHA-256 of every archive.
 
@@ -31,20 +23,8 @@ company TLS proxy works when its root is in the CA store of the system.
 ## In a CI job
 
 Pin the version and check the archive against `SHA256SUMS` of the same release. The job needs
-`curl`, `tar` and `sha256sum`:
-
-```sh
-version=0.10.0
-target=x86_64-unknown-linux-musl
-base="https://github.com/Crasius/creative-downloads-cli/releases/download/v$version"
-curl -fsSLO "$base/SHA256SUMS"
-curl -fsSLO "$base/cdl-$target.tar.gz"
-grep " cdl-$target.tar.gz\$" SHA256SUMS | sha256sum -c -
-tar -xzf "cdl-$target.tar.gz" -C /usr/local/bin cdl
-cdl --version
-```
-
-[docs/ci.md](ci.md) shows whole publish jobs for GitLab CI and GitHub Actions.
+`curl`, `tar` and `sha256sum`. [ci.md](ci.md) shows whole publish jobs for GitLab CI and GitHub
+Actions that do this.
 
 ## In a runner or toolchain image
 
@@ -103,8 +83,9 @@ above).
 For the maintainer:
 
 1. Set `version` in `Cargo.toml` and `CDL_VERSION` in `templates/cdl.gitlab-ci.yml` to the new
-   version, run `cargo update --workspace` so that `Cargo.lock` carries it, and move the
-   `Unreleased` entries of `CHANGELOG.md` under it.
+   version, also in the examples of `docs/ci.md`, `docs/install.md` and the bug report
+   form. Run `cargo update --workspace` so that `Cargo.lock` carries it, and move the `Unreleased`
+   entries of `CHANGELOG.md` under it.
 2. Merge the change to `main`.
 3. Push the tag `vX.Y.Z` on that commit. `ci/linux-release.sh` stops when the tag, `Cargo.toml`
    and the template do not agree. On GitLab the `release` job uploads the Linux archives to the

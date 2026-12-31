@@ -6,8 +6,8 @@ a change is a breaking change (`CliError::exit_code` in `crates/cdl-core/src/err
 | Code | Meaning | Typical cause |
 |---|---|---|
 | 0 | Success | |
-| 1 | Local failure | A file cannot be read or written, the credential store failed, the server sent an unreadable answer or another access level than `creation create --access` asks for |
-| 2 | Invalid input or usage | A wrong argument, an unknown profile, a file that is not valid input, a missing `--yes`, a personal access token where the command needs your own sign-in (`cdl token`) |
+| 1 | Local failure | The credential store failed, a file cannot be written, a creation image or a file of a running upload cannot be opened, the server sent an unreadable answer or another access level than `creation create --access` asks for |
+| 2 | Invalid input or usage | A wrong argument, an unknown profile, an input file that is missing or not valid, a missing `--yes`, an unfinished publish of another build that this machine started on the variant (`cdl publish`; `--cancel-running` cancels it), a personal access token where the command needs your own sign-in (`cdl token`) |
 | 3 | Not signed in | No stored sign-in, an expired refresh token, HTTP 401, a refused sign-in |
 | 4 | Forbidden | HTTP 403: the account lacks the right, the plan lacks the feature, or the personal access token lacks the scope |
 | 5 | Not found | HTTP 404: a wrong ID, or the item belongs to another account |

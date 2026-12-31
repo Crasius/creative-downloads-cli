@@ -6,6 +6,8 @@
   `git worktree add ../<main checkout>-<task> -b <type>/<task> main`, next to the main checkout.
 - Remotes: `origin` is the GitLab project, the source of truth, whose pipeline checks and releases;
   `github` is the mirror on GitHub, which takes pull requests (Pull requests from GitHub, below).
+  A clone without it adds it once:
+  `git remote add github https://github.com/Crasius/creative-downloads-cli.git`.
   GitLab's push mirror (protected branches and tags, with a deploy key on GitHub) carries `main`
   and the tags to `github` within minutes. Never push to `github` by hand: its ruleset lets only
   that key update `main`. A tag pushed to `origin` reaches GitHub the same way and starts the

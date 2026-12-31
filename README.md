@@ -13,21 +13,10 @@ you do in the Studio, and it does it the same way on your laptop and in a CI pip
 - **Made for pipelines.** Personal access tokens, JSON output, clear exit codes and no prompts in CI.
 - **Source available.** Read the code that runs in your pipeline. No telemetry.
 
-## Contents
-
-- [Install](#install)
-- [Sign in](#sign-in)
-- [Your first version](#your-first-version)
-- [What you can do](#what-you-can-do)
-- [Publish from a pipeline](#publish-from-a-pipeline)
-- [Tips](#tips)
-- [Command overview](#command-overview)
-- [Documentation](#documentation)
-
 ## Install
 
-Download the archive for your system from the [newest release](../../releases/latest). Unpack it
-and put `cdl` on your `PATH`.
+Download the archive for your system from the
+[newest release](https://github.com/Crasius/creative-downloads-cli/releases/latest). Unpack it and put `cdl` on your `PATH`.
 
 | System | Archive |
 |---|---|
@@ -51,7 +40,7 @@ cdl --version
 On Windows, unpack the zip file and move `cdl.exe` to a folder on your `PATH`.
 
 Each release has `SHA256SUMS` to check the archives. [docs/install.md](docs/install.md) shows the
-install in a CI job, in a container image and from source.
+install in a container image and from source.
 
 ## Sign in
 
@@ -296,10 +285,12 @@ but only with the scopes that you give it, and it expires on a date that you set
            --file CHANGELOG.md --creation "$CDL_CREATION" --variant "$CDL_VARIANT" --publish
    ```
 
-In a pipeline, `cdl` never asks a question. A delete and `cdl creation publish` need `--yes`.
-`-o json` prints one JSON document on stdout, and the exit code tells the cause of a failure.
-[docs/ci.md](docs/ci.md) has complete GitLab CI and GitHub Actions examples.
-[docs/install.md](docs/install.md) shows how a CI job installs a pinned and checked `cdl`.
+In a pipeline, `cdl` never asks a question. Every delete, `cdl creation image remove`,
+`cdl access password remove`, `cdl token revoke` and `cdl creation publish` need `--yes`.
+A job that can run again uses `cdl post apply`, which changes the same post instead of making a
+second one. `-o json` prints one JSON document on stdout, and the exit code tells the cause of a failure.
+[docs/ci.md](docs/ci.md) has complete GitLab CI and GitHub Actions examples that also install a
+pinned and checked `cdl`.
 
 ## Tips
 

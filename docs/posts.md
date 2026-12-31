@@ -7,24 +7,6 @@ for a pipeline that runs again and again. `cdl community update --about-file` an
 Markdown that `cdl` understands, including images, galleries, videos, link cards, paywall zones
 and download cards.
 
-## Contents
-
-- [A complete example](#a-complete-example)
-- [Posts from a pipeline](#posts-from-a-pipeline)
-- [Post settings](#post-settings)
-- [Text](#text)
-- [Marker lines of a post](#marker-lines-of-a-post)
-- [Images](#images)
-- [Galleries](#galleries)
-- [Videos](#videos)
-- [Link cards](#link-cards)
-- [Covers, thumbnails and avatars](#covers-thumbnails-and-avatars)
-- [Check before you save](#check-before-you-save)
-- [Edit a post that is online](#edit-a-post-that-is-online)
-- [A body in the editor format](#a-body-in-the-editor-format)
-- [Unused uploads](#unused-uploads)
-- [Limits](#limits)
-
 ## A complete example
 
 The folder `devlog-12/` holds the Markdown file and its images:
@@ -144,7 +126,7 @@ cdl -o json post apply release.md --publish-result publish.json
 | `tags` | At most 10 tags of at most 32 characters. `[]` removes them | `--tag`, `--no-tags` |
 | `collection` | A collection of the community, by title or ID. `""` takes the post out | `--collection`, `--no-collection` |
 | `cover` | An image file (relative to the post file) or `/media/<asset ID>`. `""` removes the cover | `--cover-file`, `--cover`, `--no-cover` |
-| `creation`, `variant`, `package` | The linked creation, an ID or `last`. `package: last` also takes the creation and the variant of the publish result | `--creation`, `--variant`, `--package` |
+| `creation`, `variant`, `package` | The linked creation, an ID or `last` (the options take only IDs). `package: last` also takes the creation and the variant of the publish result | `--creation`, `--variant`, `--package` |
 | `publish` | `true` makes the post public (see below) | `--publish` |
 | `schedule` | An RFC 3339 time, for example `2026-12-24T18:00:00Z`. The server publishes the post then. Not with `publish: true` | `--schedule`, `--no-schedule` |
 | `mail` | Whether the first publish mails the post to the community. A new post mails | `--mail`, `--no-mail` |
@@ -160,13 +142,15 @@ What a run does:
 - It saves the post only when the save changes something.
 - It does not upload a file again that the post holds already. The server keeps no content hash,
   so `cdl` reads each stored medium of the post with the same length as a local file and compares
-  the SHA-256 of the bytes. A file that matches uses the stored medium.
+  the SHA-256 of the bytes. A file that matches uses the stored medium. When `cdl` cannot read a
+  stored medium, it warns and uploads the file again, which changes the post.
 - With `publish: true`, it publishes a post that is not public. A public post is published again
   only when the run changed it. Without `publish: true`, a change to a public post stays in its
   draft, and `cdl` warns.
 - A `schedule` on a post that is public already is left out.
 
-A second run with the same file therefore creates no draft, uploads nothing and saves nothing.
+Apart from such a repeated upload, a second run with the same file creates no draft, uploads
+nothing and saves nothing.
 With `-o json`, the result is:
 
 ```json
@@ -336,8 +320,8 @@ When a line of the body is bad, for example an image in a heading, `cdl` names t
 line and changes nothing.
 
 `--dry-run` does the same checks and then stops. It prints the planned uploads and the blocks of
-the body. It uploads nothing and saves nothing. `cdl post`, `cdl community update` and
-`cdl publisher update` accept `--dry-run`.
+the body. It uploads nothing and saves nothing. `cdl post create`, `update` and `apply`,
+`cdl community update` and `cdl publisher update` accept `--dry-run`.
 
 When an upload fails, for example because the storage of your plan is full, `cdl` stops before
 it saves. The post or the page keeps its old content.
@@ -354,9 +338,13 @@ cdl post show <post-id> --body > post.md
 cdl post update <post-id> --file post.md
 ```
 
-Two shapes change on the way back. A gallery with one image comes back as a single image. A
-link card without an `http` or `https` address, which the reader does not show, comes back as a
-comment.
+Markdown cannot hold everything that the web editor can. Look at the file before you save it:
+
+- A spec sheet is missing from the Markdown, so saving the file removes it from the post.
+- A gallery loses its layout, and a gallery with one image becomes a single image.
+- Every download card becomes `<!-- download -->`, the card of the creation that the post links.
+- A link card without an `http` or `https` address, which the reader does not show, becomes a
+  comment.
 
 ## A body in the editor format
 
