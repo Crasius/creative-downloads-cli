@@ -142,13 +142,15 @@ What a run does:
 - It saves the post only when the save changes something.
 - It does not upload a file again that the post holds already. The server keeps no content hash,
   so `cdl` reads each stored medium of the post with the same length as a local file and compares
-  the SHA-256 of the bytes. A file that matches uses the stored medium.
+  the SHA-256 of the bytes. A file that matches uses the stored medium. When `cdl` cannot read a
+  stored medium, it warns and uploads the file again, which changes the post.
 - With `publish: true`, it publishes a post that is not public. A public post is published again
   only when the run changed it. Without `publish: true`, a change to a public post stays in its
   draft, and `cdl` warns.
 - A `schedule` on a post that is public already is left out.
 
-A second run with the same file therefore creates no draft, uploads nothing and saves nothing.
+Apart from such a repeated upload, a second run with the same file creates no draft, uploads
+nothing and saves nothing.
 With `-o json`, the result is:
 
 ```json

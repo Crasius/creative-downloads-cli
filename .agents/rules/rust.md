@@ -12,8 +12,7 @@ paths:
 # Rust: workspace, dependencies, format, lints, rules
 
 Rules carry stable ids (`RS-<group>-<nn>`). An id never changes meaning and is never reused.
-A rule adds its reason (Why) and its check (Enforced by) where they are not obvious. Tests are in
-rule `testing`.
+Each rule says Rule, Why and Enforced by. Tests are in rule `testing`.
 
 ## Workspace
 | Crate | Holds | May depend on |

@@ -16,5 +16,6 @@ sh docs/demo/render.sh publish help   # some of them
   set time before it answers.
 - The script fails and prints the log of the demo gateway when a recording sends a request that the
   gateway does not serve. Add the call to the gateway then.
+- `render.sh` pins both Docker images by digest. A new image version is a change of its own.
 - The Docker volume `cdl-demo-cache` keeps the toolchain and the build output between two runs. To
   start clean, run `docker volume rm cdl-demo-cache`.
