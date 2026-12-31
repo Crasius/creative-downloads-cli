@@ -45,17 +45,14 @@ token loses a right when your account loses it, for example when you leave a pub
 - `cdl token revoke <id> --yes` stops a token at once. Some services can accept it for up to 60
   seconds more.
 
-The `cdl token` commands need your own sign-in. They refuse to run when `CDL_TOKEN` holds a
-personal access token.
-
-`CDL_REFRESH_TOKEN` (an offline refresh token) also works, but it carries all the rights of your
-account and stays valid while it is used at least every 30 days. `docs/authentication.md` explains
-both.
+These commands need your own sign-in. [authentication.md](authentication.md#pipelines) explains
+the scopes and the other credentials that a pipeline can use.
 
 ## How `cdl` behaves in a pipeline
 
 - When `CI` is set to a value other than empty, `false` or `0`, `cdl` never asks a question and never opens a browser (the same as `--no-input`).
-- Delete commands need `--yes`.
+- Every delete, `cdl creation image remove`, `cdl access password remove`, `cdl token revoke` and
+  `cdl creation publish` need `--yes`.
 - With `-o json`, stdout holds one JSON document; status lines and errors go to stderr.
 - The exit code tells the cause of a failure (`docs/exit-codes.md`). For example, 6 means that another
   publish still runs on the variant, or that a version with new files waits for Publish there.
@@ -67,8 +64,10 @@ both.
   `cdl` cancels the plan. Fix the page in the page editor, then run the job again.
 - A build with the same files as the live version makes no new version. The job succeeds with the
   state `unchanged`.
-- A job that is killed during the upload leaves its plan open. Run the job again to continue it, or
-  pass `--cancel-running` to replace the open plan with a new one.
+- A job that is killed during the upload leaves its plan open. On a fresh runner, the next publish to
+  the variant then stops with exit code 6; pass `--cancel-running` to replace the open plan with a new
+  one. To continue the plan instead, a run needs the same build and the record that the killed run
+  left in its configuration folder: set `CDL_CONFIG_DIR` to a folder that outlives the job.
 
 ## GitLab CI
 
@@ -102,8 +101,7 @@ publish:
 again of the job change the same post instead of a new one. `package: last` links the version
 that the publish made.
 
-`docs/install.md` shows the install on its own and the GitLab template of the instance that hosts
-this repository.
+`docs/install.md` shows the GitLab template of the instance that hosts this repository.
 
 ## GitHub Actions
 
@@ -167,7 +165,6 @@ runner, so a build you do not trust belongs in its own job that hands `./dist` o
 | `deduplicatedBytes` | Bytes of identical files that were sent once |
 | `resumed` | True when the run continued an interrupted plan |
 | `durationSeconds` | The duration of the run |
-
 
 ## Other environments
 

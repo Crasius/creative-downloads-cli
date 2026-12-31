@@ -8,16 +8,6 @@ A creation has one of two forms:
 Each creation has variants. Each variant has its own access level, its own password and its own
 tiers. The default variant serves a download when the visitor makes no choice.
 
-## Contents
-
-- [List your creations](#list-your-creations)
-- [Show a creation](#show-a-creation)
-- [Create a creation](#create-a-creation)
-- [Change a page](#change-a-page)
-- [Who can download](#who-can-download)
-- [Who can see a creation](#who-can-see-a-creation)
-- [Publish a new version](#publish-a-new-version)
-
 ## List your creations
 
 `cdl creation list` lists your pages. The creation that changed last comes first. A change by you
